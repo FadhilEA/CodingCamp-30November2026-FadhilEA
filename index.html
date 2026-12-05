@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - To-Do Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <header class="topbar">
+            <h2>✦ TaskFlow</h2>
+            <div class="top-actions">
+                <button id="themeToggle">🌙</button>
+                <span id="todayDate"></span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Greeting -->
+            <section class="welcome">
+                <div>
+                    <p class="subtitle">YOUR PERSONAL DASHBOARD</p>
+                    <h1 id="greeting">Good morning!</h1>
+                    <p>Welcome back, <span id="displayName">Friend</span> 👋</p>
+                    <input id="nameInput" placeholder="Enter your name">
+                    <button id="saveName">Save Name</button>
+                </div>
+                <div class="clock-card">
+                    <h2 id="clock">00:00:00</h2>
+                    <p id="clockDate"></p>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats">
+                <div class="stat-card">
+                    <span>📝</span>
+                    <h2 id="totalTasks">0</h2>
+                    <p>Total Tasks</p>
+                </div>
+                <div class="stat-card">
+                    <span>✅</span>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Completed</p>
+                </div>
+                <div class="stat-card">
+                    <span>⏳</span>
+                    <h2 id="pendingTasks">0</h2>
+                    <p>Pending</p>
+                </div>
+            </section>
+
+            <div class="main-grid">
+
+                <!-- To-do list -->
+                <section class="panel tasks-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>My Tasks</h2>
+                            <p>Manage your daily activities</p>
+                        </div>
+                    </div>
+
+                    <form id="taskForm" class="task-form">
+                        <input type="text" id="taskInput" placeholder="What needs to be done?" required>
+                        <button type="submit">+ Add Task</button>
+                    </form>
+
+                    <p id="taskMessage" class="message"></p>
+
+                    <div class="filter-buttons">
+                        <button class="filter active" data-filter="all">All</button>
+                        <button class="filter" data-filter="pending">Pending</button>
+                        <button class="filter" data-filter="completed">Completed</button>
+                    </div>
+
+                    <ul id="taskList"></ul>
+                </section>
+
+                <!-- Focus timer -->
+                <section class="panel timer-panel">
+                    <h2>⏱ Focus Timer</h2>
+                    <p>Stay focused and get things done.</p>
+
+                    <div class="timer-circle">
+                        <h1 id="timerDisplay">25:00</h1>
+                        <span>MINUTES</span>
+                    </div>
+
+                    <div class="timer-buttons">
+                        <button id="startTimer">▶ Start</button>
+                        <button id="stopTimer">Ⅱ Stop</button>
+                        <button id="resetTimer">↻ Reset</button>
+                    </div>
+                    <p id="timerStatus">Ready to focus?</p>
+                </section>
+
+                <!-- Quick links -->
+                <section class="panel links-panel">
+                    <h2>🔗 Quick Links</h2>
+                    <p>Your favorite websites</p>
+
+                    <form id="linkForm" class="link-form">
+                        <input id="linkName" placeholder="Website name" required>
+                        <input id="linkURL" type="url" placeholder="https://example.com" required>
+                        <button type="submit">+ Add Link</button>
+                    </form>
+
+                    <div id="quickLinks" class="quick-links"></div>
+                </section>
+
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ | TaskFlow Dashboard © 2026</p>
+        </footer>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
